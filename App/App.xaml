@@ -1,0 +1,50 @@
+<Application x:Class="KizCopy.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" StartupUri="MainWindow.xaml">
+ <Application.Resources>
+  <SolidColorBrush x:Key="Ink" Color="#172D40"/>
+  <SolidColorBrush x:Key="Muted" Color="#52697C"/>
+  <SolidColorBrush x:Key="Accent" Color="#006F66"/>
+  <Style TargetType="TextBlock">
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+   <Setter Property="FontSize" Value="15"/>
+   <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style x:Key="Caption" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Padding" Value="16,10"/>
+   <Setter Property="Background" Value="White"/>
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+   <Setter Property="FontSize" Value="14"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Box" CornerRadius="7" Background="{TemplateBinding Background}"
+              Padding="{TemplateBinding Padding}" BorderBrush="#280D3850" BorderThickness="1">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".82"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".6"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".45"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="{StaticResource Accent}"/>
+   <Setter Property="Foreground" Value="White"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="FontSize" Value="15"/>
+   <Setter Property="Padding" Value="8,5"/>
+   <Setter Property="Margin" Value="0,4,10,12"/>
+   <Setter Property="BorderBrush" Value="#BBCBD6"/>
+  </Style>
+ </Application.Resources>
+</Application>

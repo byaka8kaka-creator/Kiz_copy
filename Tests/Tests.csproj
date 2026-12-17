@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><Compile Include="../App/Settings.cs" Link="Settings.cs" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Core/Core.csproj"/></ItemGroup>
+</Project>

@@ -1,0 +1,53 @@
+<Window x:Class="KizCopy.SettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Настройки • KIZ Copy"
+ Width="620" Height="730" MinWidth="530" MinHeight="480" Background="#F1F5F8"
+ WindowStartupLocation="CenterOwner" FontSize="14" Closing="CheckClose">
+ <DockPanel Margin="24">
+  <StackPanel DockPanel.Dock="Bottom" Margin="0,14,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+   <Button IsCancel="True" Margin="0,0,10,0">Отмена</Button>
+   <Button Click="Save" Style="{StaticResource Primary}">Сохранить</Button>
+  </StackPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+   <StackPanel>
+    <TextBlock FontSize="22" FontWeight="SemiBold">Принтер и этикетка</TextBlock>
+    <DockPanel Margin="0,12,0,16">
+     <Button DockPanel.Dock="Right" Click="Refresh" Margin="10,0,0,0">Обновить</Button>
+     <ComboBox x:Name="Printers" VerticalContentAlignment="Center"/>
+    </DockPanel>
+    <Border Padding="16" Background="White" CornerRadius="10">
+     <StackPanel>
+      <UniformGrid Columns="3">
+       <StackPanel><TextBlock>Ширина, мм</TextBlock><TextBox Name="W"/></StackPanel>
+       <StackPanel><TextBlock>Высота, мм</TextBlock><TextBox Name="H"/></StackPanel>
+       <StackPanel><TextBlock>Код, мм</TextBlock><TextBox Name="SizeBox"/></StackPanel>
+       <StackPanel><TextBlock>Сдвиг X, мм</TextBlock><TextBox Name="X"/></StackPanel>
+       <StackPanel><TextBlock>Сдвиг Y, мм</TextBlock><TextBox Name="Y"/></StackPanel>
+       <Button Click="Center" VerticalAlignment="Center" Padding="6,8">По центру</Button>
+      </UniformGrid>
+      <DockPanel Margin="0,5">
+       <Border Width="132" Height="132" Background="#EAF0F5" Margin="0,0,16,0">
+        <Canvas Name="Sheet" Background="White" HorizontalAlignment="Center" VerticalAlignment="Center">
+         <Image Name="Sample" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+        </Canvas>
+       </Border>
+       <StackPanel VerticalAlignment="Center">
+        <TextBlock TextWrapping="Wrap" Style="{StaticResource Caption}" Margin="0,0,0,8">Макет с тестовым кодом. Разрешение печати определяет драйвер.</TextBlock>
+        <WrapPanel>
+         <Button Click="ShowPreview" Padding="10,8" Margin="0,2,6,2">Предпросмотр</Button>
+         <Button Click="Test" Padding="10,8" Margin="0,2">Тестовая печать</Button>
+        </WrapPanel>
+       </StackPanel>
+      </DockPanel>
+     </StackPanel>
+    </Border>
+    <TextBlock FontSize="20" FontWeight="SemiBold" Margin="0,16,0,10">Сканирование</TextBlock>
+    <UniformGrid Columns="2">
+     <StackPanel><TextBlock>Пауза ввода, мс</TextBlock><TextBox Name="TimeoutBox"/></StackPanel>
+     <StackPanel><TextBlock>Защита от повтора, с</TextBlock><TextBox Name="SecondsBox"/></StackPanel>
+    </UniformGrid>
+    <CheckBox Name="AutoBox" Margin="0,0,0,9">Включать автопечать при запуске и сохранении</CheckBox>
+    <CheckBox Name="SoundBox">Звуковые сигналы</CheckBox>
+   </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+</Window>
